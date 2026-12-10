@@ -86,9 +86,9 @@ single_version_override(
     version = "1.69.0",
 )
 
-AWS_SDK_VERSION = "2.21.17"
+AWS_SDK_VERSION = "2.59.13"
 
-BOUNCY_CASTLE_VERSION = "1.80"
+BOUNCY_CASTLE_VERSION = "1.87"
 
 maven = use_extension("@rules_jvm_external//:extensions.bzl", "maven")
 maven.install(
@@ -121,10 +121,12 @@ maven.install(
         "software.amazon.awssdk:s3:" + AWS_SDK_VERSION,
         "software.amazon.awssdk:regions:" + AWS_SDK_VERSION,
         "software.amazon.awssdk:imds:" + AWS_SDK_VERSION,
+        # Align transitive pcit_mbs KMS client with root AWS SDK version.
+        "software.amazon.awssdk:kms:" + AWS_SDK_VERSION,
         "org.bouncycastle:bcpkix-jdk18on:" + BOUNCY_CASTLE_VERSION,
         "org.bouncycastle:bcprov-jdk18on:" + BOUNCY_CASTLE_VERSION,
-        "ch.qos.logback:logback-classic:1.5.6",
-        "ch.qos.logback:logback-core:1.5.6",
+        "ch.qos.logback:logback-classic:1.5.38",
+        "ch.qos.logback:logback-core:1.5.38",
         "com.google.flogger:flogger-slf4j-backend:0.9",
         "net.logstash.logback:logstash-logback-encoder:7.4",
     ],
